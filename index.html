@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZFTCrew Apps</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <header>
+        <div class="header-left">
+            <button id="menu-btn" class="icon-btn">☰</button>
+            <img src="LogoZFTCrew.png" alt="Logo ZFTCrew" id="app-logo">
+        </div>
+        <div class="header-right">
+            <button id="theme-toggle-btn" class="icon-btn">💡</button>
+            <button id="search-btn" class="icon-btn">🔍</button>
+            <button id="add-btn" class="icon-btn">➕</button>
+        </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+        <ul>
+            <li><a href="#" data-section="resumen">Resumen</a></li>
+            <li><a href="#" data-section="transacciones">Transacciones</a></li>
+            <li><a href="#" data-section="informes">Informes</a></li>
+            <li><a href="#" data-section="categorias">Categorías</a></li>
+            <li><a href="#" data-section="ajustes">Ajustes</a></li>
+        </ul>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main id="app-content">
+        <section id="resumen" class="content-section active">
+            <h2>Resumen</h2>
+            <div class="balance-card">
+                <h3>Saldo Actual</h3>
+                <p id="balance-lps" class="balance-lps">Lps. 0.00</p>
+                <p id="balance-usd" class="balance-usd">$ 0.00 USD</p>
+                <div class="resumen-grafico">
+                    <p>Distribución de Gastos (Mes Actual)</p>
+                    <div id="grafico-placeholder" class="chart-placeholder">
+                        <p>No hay datos suficientes para el gráfico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="monthly-summary">
+                <h3>Este Mes</h3>
+                <div class="summary-item">
+                    <span>Ingresos:</span>
+                    <span id="mes-ingresos" class="ingreso">Lps. 0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Gastos:</span>
+                    <span id="mes-gastos" class="gasto">Lps. 0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Ahorro Neto:</span>
+                    <span id="mes-neto">Lps. 0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="transacciones" class="content-section">
+            <h2>Transacciones</h2>
+            <div class="filter-controls">
+                <input type="date" id="filtro-fecha">
+                <button id="btn-mostrar-todos">Todos</button>
+            </div>
+            <ul id="lista-movimientos" class="lista">
+                </ul>
+        </section>
+
+        <section id="informes" class="content-section">
+            <h2>Informes</h2>
+            <p>Aquí podrías ver informes más detallados por mes, categoría, etc.</p>
+            <p>Por ejemplo, gastos por categoría este mes:</p>
+            <ul id="informe-categorias-mes" class="informe-list">
+                </ul>
+        </section>
+
+        <div id="add-transaction-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3>Añadir Movimiento</h3>
+                <form id="add-transaction-form">
+                    <div class="form-group">
+                        <label for="modal-descripcion">Descripción</label>
+                        <input type="text" id="modal-descripcion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-monto">Monto (Lps.)</label>
+                        <input type="number" id="modal-monto" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-tipo">Tipo</label>
+                        <select id="modal-tipo">
+                            <option value="gasto">Gasto</option>
+                            <option value="ingreso">Ingreso</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-categoria">Categoría</label>
+                        <select id="modal-categoria">
+                            </select>
+                    </div>
+                    <button type="submit" class="btn">Guardar Movimiento</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
